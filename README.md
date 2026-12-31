@@ -30,11 +30,11 @@ npx jett.run --version
 ### Prebuilt binaries
 
 No Node.js is needed. Archives for `linux-x64`, `linux-arm64`, `darwin-x64`, and `darwin-arm64` are
-on [GitHub Releases](https://github.com/jett-run/jett/releases). For example, on Linux `x64`:
+on [GitHub Releases](https://github.com/jett-run/jett-cli/releases). For example, on Linux `x64`:
 
 ```sh
 version=X.Y.Z platform=linux-x64
-base=https://github.com/jett-run/jett/releases/download/v$version
+base=https://github.com/jett-run/jett-cli/releases/download/v$version
 curl -fLO "$base/jett-v$version-$platform.tar.gz" -O "$base/SHA256SUMS"
 sha256sum --check --ignore-missing SHA256SUMS    # on macOS: shasum -a 256 --check --ignore-missing
 tar -xzf "jett-v$version-$platform.tar.gz"
