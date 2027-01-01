@@ -34,7 +34,7 @@ on [GitHub Releases](https://github.com/jett-run/jett-cli/releases). For example
 
 ```sh
 version=X.Y.Z platform=linux-x64
-base=https://github.com/jett-run/jett-cli/releases/download/v$version
+base=https://jett.run/cli/v$version
 curl -fLO "$base/jett-v$version-$platform.tar.gz" -O "$base/SHA256SUMS"
 sha256sum --check --ignore-missing SHA256SUMS    # on macOS: shasum -a 256 --check --ignore-missing
 tar -xzf "jett-v$version-$platform.tar.gz"
@@ -52,8 +52,12 @@ openssl pkeyutl -verify -rawin -pubin -inkey jett-release-ml-dsa-87.pub.pem \
   -in SHA256SUMS -sigfile SHA256SUMS.sig
 ```
 
-Compare the key with the one from an earlier release: a key that comes with the files it signs
-proves nothing by itself.
+A key that comes with the files it signs proves nothing by itself. So compare its fingerprint with
+[the one in the documentation](https://docs.jett.run/understand/security/#release-key):
+
+```sh
+openssl pkey -pubin -in jett-release-ml-dsa-87.pub.pem -outform DER | sha256sum
+```
 
 Remote commands always run on x86-64 Linux regardless of your client platform.
 

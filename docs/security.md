@@ -9,7 +9,12 @@ Every remote run is protected by two independent layers of encryption:
 1. **Transport:** TLS 1.3 with hybrid post-quantum key exchange (`X25519 + ML-KEM-768`), `AES-256-GCM`, and pinned `ML-DSA-87` signatures.
 2. **End-to-end sealing:** HPKE (`ML-KEM-1024 + P-384`, `HKDF-SHA-384`, `AES-256-GCM`) sealed directly from the CLI to the build VM's ephemeral key.
 
-Because requests, file bundles, environment variables, streamed output, and uncollected results are sealed end to end, gateways, the control-plane service, and object storage cannot read your source files, paths, command arguments, forwarded environment variables, or logs.
+Requests, file bundles, environment variables, and output are sealed in transit, and so are large uploads and uncollected results while they wait in object storage. Gateways, the control-plane service, and object storage cannot read them there.
+
+Two things are not covered by this sealing:
+
+- **Machine disks:** The disk of a build VM holds your synced source and build caches. It is encrypted at rest with a key that Jett keeps, so that Jett can start the machine again. Privileged operators technically have access to it, and to the memory of a running build.
+- **Console labels:** By default, the CLI sends your repository and worktree folder names and a shortened command, such as `cargo test` without its arguments. Set `run_names = "off"` in `~/.config/jett/config.toml` to turn this off.
 
 ## What leaves your computer (and what stays local)
 

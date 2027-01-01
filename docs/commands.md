@@ -47,6 +47,7 @@ Common `jett run` flags:
 - `--scratch GB` / `--reuse-scratch` — attach a scratch disk at `/scratch`.
 - `--no-files` / `--skip-sync` / `--allow-large-upload` — control file synchronization.
 - `--job NAME` — assign an idempotent job name so repeating it returns the existing result.
+- `--name TEXT` — say what the run is for. The console shows it, unless `run_names = "off"`.
 - `--replace` / `--queue` / `--parallel` / `--no-wait` — control concurrency and queueing.
 - `--json` / `--result PATH` / `--receipt PATH` / `--timings` / `--report` / `--strict-exit` — structured reporting and exit codes.
 
@@ -55,6 +56,7 @@ Common `jett run` flags:
 | Command | Description |
 |---|---|
 | `jett jobs [--json]` | List unfinished or uncollected jobs across all local folders. |
+| `jett find ID [--output \| --json]` | Explain a run from the local record: purpose, full command, result, estimated cost, and output. Never uploaded. |
 | `jett wait [NAME] [--json]` | Reattach to a running or completed job and collect its output, exit code, and `--get` artifacts. |
 | `jett logs [--json]` | Show and follow the output of the last command in this folder. |
 | `jett get PATH... [--json]` | Copy files or directories back from the remote machine. |
