@@ -10,7 +10,7 @@ All commands support `-h` / `--help` for compact and detailed usage. Many comman
 | `jett info [security\|files\|secrets\|pricing] [--json]` | Print offline reference on encryption, upload rules, secret handling, and pricing. |
 | `jett inspect [--files] [--json]` | Preview which files would be synced, skipped secrets, forwarded env var names, firewall policy, spend limits, and compute rate. |
 | `jett init [--from-ci] [--workflow FILE:JOB] [--apply]` | Preview (or apply) `jett.toml` settings, CI imports, and coding-agent instructions. |
-| `jett optimize [--static\|--local\|--watch SEC\|--benchmark]` | Observe local builds and generate a build-optimization prompt. Use `--agent` for plain Markdown in automated harnesses. |
+| `jett optimize [--static\|--local\|--watch SEC\|--benchmark] [-- CMD]` | Observe local builds and generate a build-optimization prompt. Use `--agent` for plain Markdown in automated harnesses. |
 | `jett version [--json]` | Show the CLI version (and JSON contract version with `--json`). |
 
 ## Account and project setup

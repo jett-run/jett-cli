@@ -72,6 +72,7 @@ You can also scope project rules under `[project.<name>]` to tighten budgets or 
 | Variable | Purpose |
 |---|---|
 | `JETT_PROFILE` | Default profile name for `jett run` (equivalent to `--profile`). |
+| `JETT_ACCOUNT` | Name of the sign-in to use (equivalent to `--account`). |
 | `JETT_AGENT` | Set to `1` in automated harnesses for non-interactive output. |
 | `JETT_STATE_DIR` | Override local state directory (default `$XDG_STATE_HOME/jett` or `~/.local/state/jett`). |
 | `JETT_API` | Override the Jett API endpoint URL. |
